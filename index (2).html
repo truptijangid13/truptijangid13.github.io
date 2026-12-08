@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trupti Jangid – Backend Software Engineer</title>
+<meta name="claude:search" content="Personal career portfolio website of Trupti Jangid, a backend-focused software engineer working with Java, Spring Boot, Kafka, MySQL and Docker. Shows experience, projects, skills, education and contact details. Dark black, navy blue and gold design. Also known as a developer resume site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#000;
+  --navy:#0a1a3f;
+  --navy-deep:#06112b;
+  --gold:#d4af37;
+  --gold-soft:#e8cf8a;
+  --ivory:#f3eee0;
+  --muted:#a9b0c3;
+  --line:rgba(212,175,55,.28);
+  color-scheme:dark;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--black);color:var(--ivory);font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;font-size:17px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-weight:600;line-height:1.1;margin:0}
+a{color:var(--gold);text-decoration:none}
+a:hover{color:var(--gold-soft)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+section{padding:88px 0}
+h2{font-size:clamp(2rem,4vw,2.8rem);color:var(--gold);margin-bottom:12px}
+.lead{color:var(--muted);max-width:60ch;margin:0 0 40px}
+
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:rgba(0,0,0,.92);z-index:30}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(0,0,0,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.5rem;font-weight:700;color:var(--gold)}
+.links{display:flex;gap:22px;font-size:.95rem;overflow-x:auto}
+.links a{color:var(--ivory);white-space:nowrap}
+.links a:hover{color:var(--gold)}
+
+/* hero */
+.hero{padding:96px 0 80px;background:radial-gradient(900px 500px at 85% 0%,var(--navy) 0%,transparent 70%),var(--black);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(3.2rem,8vw,6rem);color:var(--ivory);letter-spacing:-.01em}
+.hero h1 span{display:block;color:var(--gold)}
+.role{font-size:1.2rem;color:var(--gold-soft);margin:20px 0 14px}
+.hero p{color:var(--muted);max-width:52ch;margin:0 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 24px;border-radius:2px;font-weight:700;border:1px solid var(--gold)}
+.btn.fill{background:var(--gold);color:var(--black)}
+.btn.fill:hover{background:var(--gold-soft);color:var(--black)}
+.btn.ghost{color:var(--gold)}
+.btn.ghost:hover{background:var(--navy);color:var(--gold-soft)}
+
+/* api card (memorable element) */
+.api{background:var(--navy-deep);border:1px solid var(--gold);border-radius:6px;overflow:hidden;box-shadow:0 0 0 6px rgba(10,26,63,.7)}
+.api .bar{display:flex;justify-content:space-between;padding:10px 16px;background:var(--navy);border-bottom:1px solid var(--line);font-size:.85rem;color:var(--gold-soft)}
+.api pre{margin:0;padding:18px 16px;font:14px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ivory);white-space:pre-wrap;word-break:break-word}
+.api .k{color:var(--gold)}
+.api .c{color:var(--muted)}
+.api .foot{padding:12px 16px;border-top:1px solid var(--line);font-size:.9rem}
+
+/* about */
+.about{background:var(--navy-deep)}
+.about .grid{display:grid;grid-template-columns:2fr 1fr;gap:48px}
+.about p{margin:0 0 16px;color:var(--ivory)}
+.facts{list-style:none;margin:0;padding:0;border-left:2px solid var(--gold)}
+.facts li{padding:6px 0 6px 20px}
+.facts b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:2.4rem;color:var(--gold);line-height:1.1}
+.facts span{color:var(--muted);font-size:.95rem}
+
+/* timeline */
+.tl{position:relative;margin:0;padding:0 0 0 28px;list-style:none;border-left:1px solid var(--gold)}
+.tl li{position:relative;padding:0 0 44px}
+.tl li::before{content:"";position:absolute;left:-35px;top:8px;width:13px;height:13px;border-radius:50%;background:var(--black);border:2px solid var(--gold)}
+.tl h3{font-size:1.7rem;color:var(--ivory)}
+.tl .org{color:var(--gold-soft);margin:4px 0 2px}
+.tl .when{color:var(--muted);font-size:.92rem;margin-bottom:12px}
+ul.pts{margin:0;padding-left:20px;color:var(--ivory)}
+ul.pts li{margin-bottom:8px}
+ul.pts li::marker{color:var(--gold)}
+
+/* projects */
+.projects{background:var(--navy-deep)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:var(--black);border:1px solid var(--line);border-top:3px solid var(--gold);padding:26px;display:flex;flex-direction:column}
+.card h3{font-size:1.6rem;color:var(--gold-soft);margin-bottom:10px}
+.card p{color:var(--muted);margin:0 0 16px;font-size:.98rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:auto 0 0;padding:0;list-style:none}
+.tags li{border:1px solid var(--line);color:var(--ivory);padding:2px 10px;border-radius:99px;font-size:.82rem;background:var(--navy)}
+.card .go{margin-top:16px;font-weight:700}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.sk{border:1px solid var(--line);padding:22px;background:linear-gradient(160deg,var(--navy-deep),var(--black))}
+.sk h3{font-size:1.4rem;color:var(--gold);margin-bottom:12px}
+
+/* education */
+.edu{background:var(--navy-deep)}
+.edu .grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.edu h3{font-size:1.7rem;color:var(--ivory)}
+.certs{margin:0;padding:0;list-style:none}
+.certs li{padding:10px 0;border-bottom:1px solid var(--line)}
+.certs span{color:var(--muted)}
+
+/* contact */
+.contact{text-align:center}
+.contact p{margin:0 auto 28px;color:var(--muted)}
+.contact .rows{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:32px}
+.contact .rows a{border:1px solid var(--line);padding:14px 22px;color:var(--ivory);background:var(--navy-deep)}
+.contact .rows a:hover{border-color:var(--gold);color:var(--gold)}
+footer{border-top:1px solid var(--line);padding:24px 0;text-align:center;color:var(--muted);font-size:.9rem}
+
+@media (max-width:860px){
+  .hero .wrap,.about .grid,.edu .grid{grid-template-columns:1fr}
+  .cards,.skills{grid-template-columns:1fr}
+  section{padding:64px 0}
+  .links{gap:16px;font-size:.9rem}
+  .logo{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">TJ</a>
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Trupti <span>Jangid</span></h1>
+      <div class="role">Backend-focused Software Engineer</div>
+      <p>I build scalable web applications with Java, Spring Boot and REST APIs, and I’m comfortable with event-driven systems on Kafka and deployments on AWS and Docker.</p>
+      <div class="btns">
+        <a class="btn fill" href="#projects">See my work</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="api" aria-label="Link to my live Item Management API">
+      <div class="bar"><span>Item Management REST API</span><span>live on Render</span></div>
+      <pre><span class="k">GET</span> /items
+<span class="c">Spring Boot · Docker · JSON</span>
+<span class="c">CRUD endpoints for inventory items,</span>
+<span class="c">deployed on AWS Elastic Beanstalk</span>
+<span class="c">and Render.</span></pre>
+      <div class="foot"><a href="https://item-api-clean-2.onrender.com/items" target="_blank" rel="noopener">Open the live demo</a></div>
+    </div>
+  </div>
+</header>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <div class="grid">
+      <div>
+        <p>I’m a backend-focused software engineer with hands-on experience designing and deploying web applications using Java, Spring Boot and REST APIs.</p>
+        <p>My foundation is in data structures, system design fundamentals and database optimization. I’ve also worked with event-driven architecture using Apache Kafka, and with cloud deployments on AWS and Docker.</p>
+        <p>I like building production-ready systems, tuning their performance, and working closely with a team to ship them.</p>
+      </div>
+      <ul class="facts">
+        <li><b>600+</b><span>DSA problems solved on LeetCode, CodeChef and CodingBat</span></li>
+        <li><b>8.07</b><span>CGPA, Bachelor of Computer Applications</span></li>
+        <li><b>30%</b><span>faster data retrieval from optimized MySQL queries</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <p class="lead">Internships, virtual programs and freelance work, most recent first.</p>
+    <ol class="tl">
+      <li>
+        <h3>Freelance Web Developer</h3>
+        <div class="org">Self-employed</div>
+        <div class="when">Oct 2025 – Mar 2026</div>
+        <ul class="pts">
+          <li>Built end-to-end web solutions for local businesses, with polished designs and reliable hosting that lifted client business conversions by 60%.</li>
+          <li>Architected backend functionality in Java (JSP/Servlet) and MySQL, optimizing queries and integrating RESTful APIs for faster, scalable performance.</li>
+          <li>Managed full project lifecycles, from gathering client requirements to final deployment, keeping code clean and applications stable long term.</li>
+        </ul>
+      </li>
+      <li>
+        <h3>Software Developer (Virtual Experience)</h3>
+        <div class="org">JP Morgan Chase &amp; Co, via Forage</div>
+        <div class="when">Oct 2025</div>
+        <ul class="pts">
+          <li>Built a backend system with Spring Boot and Apache Kafka for event-driven data streaming.</li>
+          <li>Implemented REST APIs and integrated Kafka messaging queues, simulating real-world distributed systems.</li>
+          <li>Wrote JUnit unit tests to improve code reliability and coverage.</li>
+          <li>Gained hands-on exposure to microservices architecture and asynchronous processing.</li>
+        </ul>
+      </li>
+      <li>
+        <h3>Web Development &amp; Software Testing Intern</h3>
+        <div class="org">Educron</div>
+        <div class="when">Jul 2024 – Oct 2024</div>
+        <ul class="pts">
+          <li>Built and maintained a full-stack Internship Management System using PHP, MySQL, AJAX and Bootstrap.</li>
+          <li>Developed a secure Admin Panel for creating, tracking and managing internship plans, plus a User Panel for real-time communication and task monitoring.</li>
+          <li>Designed and optimized MySQL queries with joins and indexing, improving data retrieval performance by 30%.</li>
+          <li>Ran functional and backend tests and applied unit testing concepts to validate application logic.</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="lead">Things I’ve designed, built and deployed.</p>
+    <div class="cards">
+      <article class="card">
+        <h3>Item Management REST API</h3>
+        <p>A RESTful backend for managing inventory items with structured JSON responses. CRUD endpoints on a modular Spring Boot architecture, containerized with Docker and deployed on AWS Elastic Beanstalk and Render. Follows API design best practices, with versioning and documentation on GitHub.</p>
+        <ul class="tags"><li>Java</li><li>Spring Boot</li><li>Docker</li><li>AWS</li></ul>
+        <a class="go" href="https://item-api-clean-2.onrender.com/items" target="_blank" rel="noopener">Live demo</a>
+      </article>
+      <article class="card">
+        <h3>Netflix-style Streaming Platform</h3>
+        <p>My final-year project, where I led a team of 5. I led backend development, designed the database schema and APIs for authentication, session management and content handling, and implemented secure login flows.</p>
+        <ul class="tags"><li>Java</li><li>JSP/Servlet</li><li>MySQL</li><li>Bootstrap</li></ul>
+      </article>
+      <article class="card">
+        <h3>Internship Management System</h3>
+        <p>A full-stack platform built at Educron with a secure Admin Panel for internship plans and a User Panel for real-time communication and task tracking. Tuned MySQL queries cut data retrieval time by 30%.</p>
+        <ul class="tags"><li>PHP</li><li>MySQL</li><li>AJAX</li><li>Bootstrap</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="lead">The tools and fundamentals I work with.</p>
+    <div class="skills">
+      <div class="sk"><h3>Languages</h3><ul class="tags"><li>Java</li><li>JavaScript (ES6+)</li><li>Python</li><li>C</li><li>SQL</li><li>PHP</li></ul></div>
+      <div class="sk"><h3>Backend</h3><ul class="tags"><li>Spring Boot</li><li>Node.js</li><li>REST APIs</li><li>Apache Kafka</li><li>MySQL</li><li>Query optimization</li><li>Microservices</li></ul></div>
+      <div class="sk"><h3>Cloud and DevOps</h3><ul class="tags"><li>AWS Elastic Beanstalk</li><li>Docker</li><li>Render</li><li>Git &amp; GitHub</li><li>GitHub Actions (CI/CD)</li></ul></div>
+      <div class="sk"><h3>Web and frontend</h3><ul class="tags"><li>HTML5</li><li>CSS3</li><li>Bootstrap</li><li>Responsive design</li><li>Cross-browser compatibility</li></ul></div>
+      <div class="sk"><h3>Computer science</h3><ul class="tags"><li>Data structures &amp; algorithms</li><li>OOP</li><li>DBMS</li><li>SDLC</li><li>System design fundamentals</li></ul></div>
+      <div class="sk"><h3>Testing and tools</h3><ul class="tags"><li>JUnit</li><li>Unit testing</li><li>Functional testing</li><li>Postman</li><li>IntelliJ IDEA</li><li>VS Code</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="edu" id="education">
+  <div class="wrap">
+    <h2>Education and certifications</h2>
+    <p class="lead">Formal study plus courses I’ve completed along the way.</p>
+    <div class="grid">
+      <div>
+        <h3>Bachelor of Computer Applications</h3>
+        <p style="color:var(--gold-soft);margin:6px 0 2px">Sant Gadge Baba Amravati University, Maharashtra</p>
+        <p style="color:var(--muted);margin:0 0 14px">2022 – 2025 · CGPA 8.07 / 10</p>
+        <p style="color:var(--ivory);margin:0">Final-year project: a Netflix-style streaming platform, built as project lead of a team of 5.</p>
+      </div>
+      <ul class="certs">
+        <li>C Programming <span>– CCIT Institute, Maharashtra</span></li>
+        <li>Java Programming <span>– GeeksforGeeks</span></li>
+        <li>SQL <span>– HackerRank</span></li>
+        <li>JavaScript <span>– Codecademy</span></li>
+        <li>Introduction to Gen AI <span>– Google Cloud Skills Boost</span></li>
+        <li>Introduction to Large Language Models <span>– Google Cloud Skills Boost</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let’s work together</h2>
+    <p>I’m open to backend and software engineering roles. Send me a message and I’ll get back to you.</p>
+    <div class="rows">
+      <a href="mailto:dreamer.trupti@gmail.com">dreamer.trupti@gmail.com</a>
+      <a href="tel:+919699356317">+91 96993 56317</a>
+    </div>
+    <a class="btn fill" href="mailto:dreamer.trupti@gmail.com">Email me</a>
+  </div>
+</section>
+
+<footer>© 2026 Trupti Jangid · Maharashtra, India</footer>
+
+</body>
+</html>
